@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vade Mecum — Lei nº 14.133/2021 Comentada</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #faf8f4;
+  --bg-secondary: #f2efe8;
+  --bg-sidebar: #1a1a2e;
+  --bg-sidebar-hover: #252542;
+  --bg-comment: #fffef5;
+  --bg-comment-border: #d4a843;
+  --bg-jurisprudence: #f0f7ff;
+  --bg-jurisprudence-border: #3a6ea5;
+  --bg-attention: #fff5f5;
+  --bg-attention-border: #c0392b;
+  --bg-reference: #f5fff5;
+  --bg-reference-border: #27ae60;
+  --bg-search: rgba(212, 168, 67, 0.15);
+  --text-primary: #2c2c2c;
+  --text-secondary: #555;
+  --text-sidebar: #c8c8d4;
+  --text-sidebar-active: #fff;
+  --text-article: #1a1a2e;
+  --text-heading: #1a1a2e;
+  --accent-gold: #d4a843;
+  --accent-blue: #3a6ea5;
+  --accent-red: #c0392b;
+  --accent-green: #27ae60;
+  --border-light: #e0ddd5;
+  --shadow-soft: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-sidebar: #0f0f1a;
+  --bg-sidebar-hover: #1a1a2e;
+  --bg-comment: #2a2a1e;
+  --bg-comment-border: #d4a843;
+  --bg-jurisprudence: #1a2a3e;
+  --bg-jurisprudence-border: #5a9ed6;
+  --bg-attention: #2e1a1a;
+  --bg-attention-border: #e74c3c;
+  --bg-reference: #1a2e1a;
+  --bg-reference-border: #2ecc71;
+  --bg-search: rgba(212, 168, 67, 0.1);
+  --text-primary: #e0ddd5;
+  --text-secondary: #a0a0b0;
+  --text-sidebar: #8888a0;
+  --text-sidebar-active: #fff;
+  --text-article: #e8d5a0;
+  --text-heading: #f0e6d0;
+  --accent-gold: #e8c060;
+  --border-light: #2a2a3e;
+  --shadow-soft: 0 2px 12px rgba(0,0,0,0.2);
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-size: 17px;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: 320px;
+  height: 100vh;
+  background: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  overflow-y: auto;
+  z-index: 100;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar-header {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+
+.sidebar-header .emblem {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+}
+
+.sidebar-header h2 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-sidebar-active);
+  line-height: 1.3;
+}
+
+.sidebar-header .subtitle {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  color: var(--text-sidebar);
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+.sidebar-search {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+
+.sidebar-search input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text-sidebar-active);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border 0.2s, background 0.2s;
+}
+
+.sidebar-search input::placeholder {
+  color: rgba(200,200,212,0.5);
+}
+
+.sidebar-search input:focus {
+  border-color: var(--accent-gold);
+  background: rgba(255,255,255,0.08);
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.sidebar-nav::-webkit-scrollbar { width: 4px; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+.nav-section {
+  margin-bottom: 4px;
+}
+
+.nav-section-title {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  padding: 16px 24px 6px;
+  user-select: none;
+}
+
+.nav-item {
+  display: block;
+  padding: 8px 24px 8px 32px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-sidebar);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background: var(--bg-sidebar-hover);
+  color: var(--text-sidebar-active);
+  border-left-color: rgba(212,168,67,0.3);
+}
+
+.nav-item.active {
+  background: var(--bg-sidebar-hover);
+  color: var(--text-sidebar-active);
+  border-left-color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.nav-item .nav-art-num {
+  color: var(--accent-gold);
+  font-weight: 600;
+  font-size: 11px;
+  margin-right: 6px;
+}
+
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.sidebar-footer button {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text-sidebar);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-footer button:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-sidebar-active);
+}
+
+/* MAIN */
+.main-content {
+  margin-left: 320px;
+  min-height: 100vh;
+  transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+  padding: 12px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  background: rgba(250, 248, 244, 0.92);
+}
+
+[data-theme="dark"] .top-bar {
+  background: rgba(26, 26, 46, 0.92);
+}
+
+.top-bar .breadcrumb {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.top-bar .breadcrumb span {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.top-bar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.top-bar-actions button {
+  padding: 6px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.top-bar-actions button:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.font-size-controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.font-size-controls button {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* CONTENT */
+.content-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 48px 120px;
+}
+
+/* COVER */
+.cover-section {
+  text-align: center;
+  padding: 80px 0 60px;
+  border-bottom: 2px solid var(--accent-gold);
+  margin-bottom: 60px;
+}
+
+.cover-ornament {
+  font-size: 24px;
+  color: var(--accent-gold);
+  letter-spacing: 12px;
+  margin-bottom: 24px;
+}
+
+.cover-section .republic {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.cover-section h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.cover-section .law-number {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-gold);
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.cover-section .law-date {
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.cover-section .law-desc {
+  max-width: 640px;
+  margin: 24px auto 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.cover-badge {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 8px 24px;
+  border: 2px solid var(--accent-gold);
+  border-radius: 4px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+/* TITLES */
+.titulo-lei {
+  margin: 60px 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--accent-gold);
+}
+
+.titulo-lei h2 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+}
+
+.titulo-lei h3 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.capitulo-lei {
+  margin: 48px 0 20px;
+  padding-left: 16px;
+  border-left: 4px solid var(--accent-gold);
+}
+
+.capitulo-lei h4 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+
+.capitulo-lei h5 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.secao-lei {
+  margin: 32px 0 16px;
+}
+
+.secao-lei h6 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ARTICLES */
+.artigo-bloco {
+  margin: 32px 0;
+  padding: 0;
+  scroll-margin-top: 80px;
+}
+
+.artigo-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.artigo-num {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  white-space: nowrap;
+  min-width: fit-content;
+  letter-spacing: 0.5px;
+}
+
+.artigo-texto {
+  font-family: 'Crimson Pro', serif;
+  font-size: inherit;
+  color: var(--text-primary);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.artigo-texto .inciso,
+.artigo-texto .alinea,
+.artigo-texto .paragrafo {
+  display: block;
+  margin-top: 6px;
+}
+
+.artigo-texto .inciso { padding-left: 24px; }
+.artigo-texto .alinea { padding-left: 48px; }
+.artigo-texto .paragrafo {
+  padding-left: 0;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.artigo-texto .inciso-num,
+.artigo-texto .alinea-num,
+.artigo-texto .paragrafo-num {
+  font-weight: 600;
+  color: var(--text-article);
+}
+
+/* COMMENT BOXES */
+.comentario {
+  margin: 16px 0 24px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--bg-comment-border);
+  background: var(--bg-comment);
+  border-radius: 0 8px 8px 0;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  position: relative;
+}
+
+.comentario::before {
+  content: '💬 COMENTÁRIO';
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--bg-comment-border);
+  margin-bottom: 10px;
+}
+
+.comentario.jurisprudencia {
+  border-left-color: var(--bg-jurisprudence-border);
+  background: var(--bg-jurisprudence);
+}
+
+.comentario.jurisprudencia::before {
+  content: '⚖️ JURISPRUDÊNCIA / DOUTRINA';
+  color: var(--bg-jurisprudence-border);
+}
+
+.comentario.atencao {
+  border-left-color: var(--bg-attention-border);
+  background: var(--bg-attention);
+}
+
+.comentario.atencao::before {
+  content: '⚠️ ATENÇÃO';
+  color: var(--bg-attention-border);
+}
+
+.comentario.referencia {
+  border-left-color: var(--bg-reference-border);
+  background: var(--bg-reference);
+}
+
+.comentario.referencia::before {
+  content: '🔗 REFERÊNCIA CRUZADA';
+  color: var(--bg-reference-border);
+}
+
+.comentario strong {
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+/* SEARCH HIGHLIGHT */
+.search-highlight {
+  background: var(--bg-search);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* TOGGLE SIDEBAR BUTTON */
+.toggle-sidebar {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-sidebar);
+  color: var(--accent-gold);
+  border: 2px solid var(--accent-gold);
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 200;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s;
+}
+
+.toggle-sidebar:hover { transform: scale(1.08); }
+
+/* BACK TO TOP */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 200;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover { transform: scale(1.08); }
+
+/* PROGRESS BAR */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 320px;
+  height: 3px;
+  background: var(--accent-gold);
+  z-index: 999;
+  transition: width 0.1s, left 0.35s;
+  width: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .reading-progress {
+    left: 0;
+  }
+  .toggle-sidebar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .content-wrapper {
+    padding: 32px 24px 100px;
+  }
+  .cover-section h1 {
+    font-size: 28px;
+  }
+  .top-bar {
+    padding: 12px 24px;
+  }
+}
+
+/* PRINT */
+@media print {
+  .sidebar, .top-bar, .toggle-sidebar, .back-to-top, .reading-progress { display: none !important; }
+  .main-content { margin-left: 0; }
+  .content-wrapper { max-width: 100%; padding: 20px; }
+  .comentario { break-inside: avoid; }
+  .artigo-bloco { break-inside: avoid; }
+}
+
+/* SCROLLBAR */
+.sidebar::-webkit-scrollbar { width: 0; }
+.main-content::-webkit-scrollbar { width: 6px; }
+.main-content::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 6px; }
+
+/* ANIMATIONS */
+.artigo-bloco { animation: fadeInUp 0.3s ease both; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- READING PROGRESS -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="emblem">⚖ VADE MECUM</div>
+    <h2>Lei nº 14.133/2021</h2>
+    <div class="subtitle">Licitações e Contratos — Comentada<br>Foco: Cibersegurança & TIC</div>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" id="searchInput" placeholder="Buscar artigo, tema ou palavra-chave…" autocomplete="off">
+  </div>
+  <div class="sidebar-nav" id="sidebarNav">
+
+    <div class="nav-section">
+      <div class="nav-section-title">Título I — Disposições Gerais</div>
+      <a class="nav-item" href="#titulo-i">Visão Geral</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Cap. I — Âmbito de Aplicação</div>
+      <a class="nav-item" href="#art1"><span class="nav-art-num">Art. 1º</span> Objeto da Lei</a>
+      <a class="nav-item" href="#art2"><span class="nav-art-num">Art. 2º</span> Abrangência</a>
+      <a class="nav-item" href="#art3"><span class="nav-art-num">Art. 3º</span> Aplicações especiais</a>
+      <a class="nav-item" href="#art4"><span class="nav-art-num">Art. 4º</span> Aplicação subsidiária</a>
+      <a class="nav-item" href="#art5"><span class="nav-art-num">Art. 5º</span> Princípios</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Cap. II — Definições</div>
+      <a class="nav-item" href="#art6"><span class="nav-art-num">Art. 6º</span> Conceitos legais</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Cap. III — Agentes Públicos</div>
+      <a class="nav-item" href="#art7"><span class="nav-art-num">Art. 7º</span> Agente de contratação</a>
+      <a class="nav-item" href="#art8"><span class="nav-art-num">Art. 8º</span> Comissão de contratação</a>
+      <a class="nav-item" href="#art9"><span class="nav-art-num">Art. 9º</span> Vedações</a>
+      <a class="nav-item" href="#art10"><span class="nav-art-num">Art. 10</span> Defesa dos agentes</a>
+      <a class="nav-item" href="#art11"><span class="nav-art-num">Art. 11</span> Objetivos do processo</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Cap. IV — Publicidade</div>
+      <a class="nav-item" href="#art12"><span class="nav-art-num">Art. 12</span> PNCP</a>
+      <a class="nav-item" href="#art13"><span class="nav-art-num">Art. 13</span> Publicidade dos atos</a>
+      <a class="nav-item" href="#art14"><span class="nav-art-num">Art. 14</span> Divulgação em DO</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Título II — Das Licitações</div>
+      <a class="nav-item" href="#titulo-ii">Visão Geral</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Cap. V — Planejamento</div>
+      <a class="nav-item" href="#art18"><span class="nav-art-num">Art. 18</span> Fase preparatória</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Cap. VI — Modalidades</div>
+      <a class="nav-item" href="#art28"><span class="nav-art-num">Art. 28</span> Modalidades</a>
+      <a class="nav-item" href="#art29"><span class="nav-art-num">Art. 29</span> Concorrência</a>
+      <a class="nav-item" href="#art30"><span class="nav-art-num">Art. 30</span> Pregão</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Contratação Direta</div>
+      <a class="nav-item" href="#art72"><span class="nav-art-num">Art. 72</span> Processo de cont. direta</a>
+      <a class="nav-item" href="#art74"><span class="nav-art-num">Art. 74</span> Inexigibilidade</a>
+      <a class="nav-item" href="#art75"><span class="nav-art-num">Art. 75</span> Dispensa</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Título III — Contratos</div>
+      <a class="nav-item" href="#art89"><span class="nav-art-num">Art. 89</span> Formalização</a>
+      <a class="nav-item" href="#art92"><span class="nav-art-num">Art. 92</span> Cláusulas necessárias</a>
+      <a class="nav-item" href="#art105"><span class="nav-art-num">Art. 105</span> Duração</a>
+      <a class="nav-item" href="#art124"><span class="nav-art-num">Art. 124</span> Alteração contratual</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Título IV — Sanções</div>
+      <a class="nav-item" href="#art155"><span class="nav-art-num">Art. 155</span> Infrações</a>
+      <a class="nav-item" href="#art156"><span class="nav-art-num">Art. 156</span> Sanções aplicáveis</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Título V — Disposições Finais</div>
+      <a class="nav-item" href="#art190"><span class="nav-art-num">Art. 190</span> Vigência e revogações</a>
+      <a class="nav-item" href="#art193"><span class="nav-art-num">Art. 193</span> Revogação da 8.666</a>
+      <a class="nav-item" href="#art194"><span class="nav-art-num">Art. 194</span> Entrada em vigor</a>
+    </div>
+
+  </div>
+  <div class="sidebar-footer">
+    <button onclick="toggleTheme()" id="themeBtn">🌙 Escuro</button>
+    <button onclick="window.print()">🖨 Imprimir</button>
+    <button onclick="toggleComments()" id="commentBtn">💬 Ocultar</button>
+  </div>
+</nav>
+
+<!-- TOGGLE SIDEBAR -->
+<button class="toggle-sidebar" id="toggleSidebar" onclick="toggleSidebar()">☰</button>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="mainContent">
+  <div class="top-bar">
+    <div class="breadcrumb">
+      VADE MECUM &rsaquo; Legislação Federal &rsaquo; <span>Lei nº 14.133/2021</span>
+    </div>
+    <div class="top-bar-actions">
+      <div class="font-size-controls">
+        <button onclick="changeFontSize(-1)" title="Diminuir fonte">A−</button>
+        <button onclick="changeFontSize(1)" title="Aumentar fonte">A+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-wrapper" id="contentWrapper">
+
+    <!-- CAPA -->
+    <section class="cover-section">
+      <div class="cover-ornament">✦ ✦ ✦</div>
+      <div class="republic">República Federativa do Brasil</div>
+      <h1>Lei de Licitações e<br>Contratos Administrativos</h1>
+      <div class="law-number">LEI Nº 14.133, DE 1º DE ABRIL DE 2021</div>
+      <div class="law-date">Publicada no DOU de 01.04.2021 — Edição Extra</div>
+      <div class="law-desc">
+        Lei de Licitações e Contratos Administrativos. Revoga a Lei nº 8.666/1993, a Lei nº 10.520/2002 e dispositivos da Lei nº 12.462/2011. Estabelece normas gerais de licitação e contratação para as Administrações Públicas diretas, autárquicas e fundacionais da União, dos Estados, do Distrito Federal e dos Municípios.
+      </div>
+      <div class="cover-badge">Edição Comentada — Foco em Cibersegurança & TIC</div>
+    </section>
+
+    <!-- ==================== TÍTULO I ==================== -->
+    <div class="titulo-lei" id="titulo-i">
+      <h2>Título I</h2>
+      <h3>Disposições Gerais</h3>
+    </div>
+
+    <div class="capitulo-lei">
+      <h4>Capítulo I</h4>
+      <h5>Do Âmbito de Aplicação desta Lei</h5>
+    </div>
+
+    <!-- ART 1 -->
+    <div class="artigo-bloco" id="art1">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 1º</span>
+      </div>
+      <div class="artigo-texto">
+        Esta Lei estabelece normas gerais de licitação e contratação para as Administrações Públicas diretas, autárquicas e fundacionais da União, dos Estados, do Distrito Federal e dos Municípios, e abrange:
+        <span class="inciso"><span class="inciso-num">I —</span> os órgãos dos Poderes Legislativo e Judiciário da União, dos Estados e do Distrito Federal e os órgãos do Poder Legislativo dos Municípios, quando no desempenho de função administrativa;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> os fundos especiais e as demais entidades controladas direta ou indiretamente pela Administração Pública.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 1º</span> Não são abrangidas por esta Lei as empresas públicas, as sociedades de economia mista e as suas subsidiárias, regidas pela Lei nº 13.303, de 30 de junho de 2016.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 2º</span> As contratações realizadas no âmbito das repartições públicas sediadas no exterior obedecerão às peculiaridades locais e aos princípios básicos estabelecidos nesta Lei, na forma de regulamentação específica a ser editada por ministro de Estado.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 3º</span> Nas licitações e contratações que envolvam recursos provenientes de empréstimo ou doação oriundos de agência oficial de cooperação estrangeira ou de organismo financeiro de que o Brasil seja parte, podem ser admitidas as condições decorrentes de acordos, protocolos, convenções ou tratados internacionais aprovados pelo Congresso Nacional, bem como as normas e os procedimentos daquelas entidades, inclusive quanto ao critério de seleção da proposta mais vantajosa para a Administração, o qual poderá contemplar, além do preço, outros fatores de avaliação.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> Este dispositivo delimita o <strong>âmbito subjetivo</strong> da Lei, vinculando todos os entes federativos. Para fornecedores de soluções de cibersegurança (SIEM, SOC, RASP/MAD, WAF, EDR, CTI, DLP, PAM, etc.), isso significa que o <strong>mesmo regime jurídico</strong> se aplica a pregões federais (ex.: SERPRO, DATAPREV, TSE), estaduais (ex.: PRODEMGE, PRODESP) e municipais.<br><br>
+        O <strong>§ 1º</strong> é crucial: empresas estatais como <strong>Banco do Brasil, BRBCARD, Caixa Econômica, Petrobras e BNDES</strong> seguem a <strong>Lei nº 13.303/2016</strong> (Lei das Estatais), com rito próprio e prazos distintos. Quem atua simultaneamente em licitações de órgãos da administração direta e de estatais deve dominar ambos os regimes — os requisitos de habilitação, recursos e prazos diferem substancialmente. Por exemplo, a CAIXA e o BRB Card conduzem seus pregões sob a Lei 13.303, enquanto o TSE e o TJRO utilizam a Lei 14.133.<br><br>
+        O <strong>§ 3º</strong> admite normas de organismos internacionais em projetos financiados por BID, Banco Mundial ou similares — hipótese relevante para grandes projetos de modernização de infraestrutura de segurança cibernética no setor público, onde fontes de financiamento multilateral podem impor critérios próprios de seleção de fornecedores.
+      </div>
+      <div class="comentario jurisprudencia">
+        O TCU, no <strong>Acórdão 2.622/2015 – Plenário</strong>, consolidou que a Lei de Licitações se aplica a todos os entes como norma geral (STF, ADI 927/RS). Na prática de cibersegurança, isso significa que <strong>um pregão do SERPRO e um pregão de um município de pequeno porte</strong> seguem as mesmas normas gerais — cabendo ao fornecedor adaptar sua documentação (atestados de capacidade técnica, fichas técnicas, certidões) ao nível de exigência específico de cada edital, sem confundir os ritos da Lei 14.133 com os da Lei 13.303.
+      </div>
+    </div>
+
+    <!-- ART 2 -->
+    <div class="artigo-bloco" id="art2">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 2º</span>
+      </div>
+      <div class="artigo-texto">
+        Esta Lei aplica-se a:
+        <span class="inciso"><span class="inciso-num">I —</span> alienação e concessão de direito real de uso de bens;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> compra, inclusive por encomenda;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> locação;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> concessão e permissão de uso de bens públicos;</span>
+        <span class="inciso"><span class="inciso-num">V —</span> prestação de serviços, inclusive os técnico-profissionais especializados;</span>
+        <span class="inciso"><span class="inciso-num">VI —</span> obras e serviços de arquitetura e engenharia;</span>
+        <span class="inciso"><span class="inciso-num">VII —</span> contratações de tecnologia da informação e de comunicação.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> O <strong>inciso VII</strong> é o dispositivo-chave para o setor: inclui expressamente as <strong>contratações de TIC</strong>. Na prática, isso abrange todo o espectro de soluções de segurança cibernética: plataformas de <strong>Mobile Application Defense (MAD/RASP)</strong>, soluções de <strong>SOC/SIEM</strong> (Splunk, QRadar, Sentinel), ferramentas de <strong>EDR/XDR</strong> (CrowdStrike, SentinelOne, Carbon Black), <strong>WAF</strong> (Imperva, F5, Cloudflare), <strong>Cyber Threat Intelligence (CTI)</strong>, <strong>DLP</strong>, <strong>PAM</strong> (CyberArk, Senhasegura), <strong>certificados digitais SSL/TLS</strong>, soluções de <strong>ZTNA/SASE</strong>, <strong>pentest</strong>, <strong>PDSI</strong>, <strong>backup/DR</strong>, <strong>CASB</strong>, <strong>NDR</strong> e serviços gerenciados de segurança (MSSP/MDR).<br><br>
+        O <strong>inciso V</strong> (serviços técnico-profissionais especializados) também é relevante: consultorias de segurança, auditorias de conformidade (ISO 27001, PCI-DSS, LGPD), elaboração de políticas de segurança e serviços de resposta a incidentes podem se enquadrar neste inciso, com implicações diretas na escolha da modalidade licitatória (pregão vs. concorrência) e na possibilidade de inexigibilidade (art. 74, III).
+      </div>
+      <div class="comentario referencia">
+        <strong>Referência cruzada — Normas de TIC/Cibersegurança:</strong><br>
+        • <strong>IN SGD/ME nº 94/2022</strong> — Planejamento, gestão e fiscalização de contratos de TIC;<br>
+        • <strong>Portaria SGD/MGI nº 5.950/2023</strong> — Catálogo de soluções de TIC;<br>
+        • <strong>IN GSI/PR nº 1/2020</strong> e <strong>IN GSI/PR nº 3/2021</strong> — Segurança da informação no âmbito federal;<br>
+        • <strong>Decreto nº 10.222/2020</strong> — Estratégia Nacional de Segurança Cibernética (E-Ciber);<br>
+        • <strong>PNCiber (Decreto nº 11.856/2023)</strong> — Política Nacional de Cibersegurança;<br>
+        • <strong>Lei nº 13.709/2018 (LGPD)</strong> — Proteção de dados pessoais, com impacto direto em requisitos contratuais de segurança.
+      </div>
+    </div>
+
+    <!-- ART 3 -->
+    <div class="artigo-bloco" id="art3">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 3º</span>
+      </div>
+      <div class="artigo-texto">
+        Não se subordinam ao regime desta Lei:
+        <span class="inciso"><span class="inciso-num">I —</span> contratos que tenham por objeto operação de crédito, interno ou externo, e gestão de dívida pública, incluídas as contratações de agente financeiro e a concessão de garantia relacionadas a esses contratos;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> contratações sujeitas a normas previstas em legislação própria.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> O <strong>inciso II</strong> é a ressalva que fundamenta a aplicação de regimes especiais. Na prática de cibersegurança, isso se manifesta em: (i) contratações de estatais que seguem a <strong>Lei 13.303/2016</strong> (CAIXA, BRB Card, Petrobras, Banco do Brasil, ELETROBRAS); (ii) contratações no âmbito do <strong>SIASG/ComprasNet</strong> que possuam normas regulamentares próprias; (iii) aquisições vinculadas a <strong>PPPs de datacenters</strong> ou concessões de serviços de telecomunicações (Lei nº 8.987/1995). Para o fornecedor de cibersegurança, a identificação correta do regime jurídico aplicável é o <strong>primeiro passo</strong> de qualquer análise editalícia — licitar sob a lei errada pode invalidar toda a documentação apresentada.
+      </div>
+      <div class="comentario atencao">
+        <strong>Ponto prático:</strong> Ao analisar um edital de cibersegurança, verifique sempre o <strong>preâmbulo</strong> para confirmar o regime jurídico. É comum que órgãos da administração direta citem a Lei 14.133, enquanto empresas estatais citem a Lei 13.303 — e cada regime impõe requisitos distintos de habilitação, recursos administrativos e prazos. Editais que misturam dispositivos de ambas as leis podem ser objeto de <strong>impugnação</strong>.
+      </div>
+    </div>
+
+    <!-- ART 4 -->
+    <div class="artigo-bloco" id="art4">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 4º</span>
+      </div>
+      <div class="artigo-texto">
+        Aplicam-se às licitações e contratos disciplinados por esta Lei as disposições constantes dos arts. 42 a 49 da Lei Complementar nº 123, de 14 de dezembro de 2006.
+        <span class="paragrafo"><span class="paragrafo-num">§ 1º</span> As disposições a que se refere o caput deste artigo não são aplicadas:</span>
+        <span class="inciso"><span class="inciso-num">I —</span> no caso de licitação para aquisição de bens ou contratação de serviços em geral, ao item cujo valor estimado for superior à receita bruta máxima admitida para fins de enquadramento como empresa de pequeno porte;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> no caso de contratação de obras e serviços de engenharia, às licitações cujo valor estimado for superior à receita bruta máxima admitida para fins de enquadramento como empresa de pequeno porte.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> O tratamento diferenciado à ME/EPP tem impacto direto no mercado de cibersegurança. Muitos integradores, revendas autorizadas e empresas de serviços gerenciados (MSSPs) de menor porte se enquadram como EPP e podem se beneficiar do <strong>empate ficto</strong> (diferença de até 5% no pregão ou 10% na concorrência), da <strong>regularização fiscal tardia</strong> e da <strong>cota reservada de até 25%</strong>.<br><br>
+        Contudo, o <strong>§ 1º</strong> impõe limite: quando o valor estimado do item superar o teto de enquadramento como EPP (R$ 4.800.000,00/ano), os benefícios não se aplicam. Na prática de cibersegurança, contratos de SOC 24×7, plataformas SIEM enterprise ou soluções MAD/RASP com escopo corporativo frequentemente ultrapassam esse limite, afastando o tratamento diferenciado e abrindo a competição a empresas de qualquer porte.
+      </div>
+      <div class="comentario atencao">
+        <strong>Estratégia de mercado:</strong> Empresas de médio porte que atuam como <strong>integradoras de cibersegurança</strong> devem atentar: ao invocar o benefício de ME/EPP, o Pregoeiro pode solicitar comprovação documental (CGSN, DASN, balanço patrimonial). Se a empresa ultrapassou o limite de receita bruta durante o exercício, a invocação indevida pode configurar <strong>declaração falsa</strong> (art. 155, VIII), sujeitando-a a declaração de inidoneidade. Concorrentes devem monitorar esse aspecto como vetor legítimo de impugnação.
+      </div>
+    </div>
+
+    <!-- ART 5 -->
+    <div class="artigo-bloco" id="art5">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 5º</span>
+      </div>
+      <div class="artigo-texto">
+        Na aplicação desta Lei, serão observados os princípios da legalidade, da impessoalidade, da moralidade, da publicidade, da eficiência, do interesse público, da probidade administrativa, da igualdade, do planejamento, da transparência, da eficácia, da segregação de funções, da motivação, da vinculação ao edital, do julgamento objetivo, da segurança jurídica, da razoabilidade, da competitividade, da proporcionalidade, da celeridade, da economicidade e do desenvolvimento nacional sustentável.
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> O arcabouço principiológico expandido impacta diretamente as contratações de cibersegurança em múltiplas dimensões:<br><br>
+        <strong>Planejamento:</strong> Impõe que órgãos elaborem <strong>ETP (Estudo Técnico Preliminar)</strong> e <strong>TR (Termo de Referência)</strong> com rigor técnico antes de licitar soluções como SOC, SIEM, MAD/RASP, EDR ou CTI. A ausência de planejamento adequado resulta em editais mal especificados — oportunidade para impugnações, mas também risco de contratos inexequíveis.<br><br>
+        <strong>Segregação de funções:</strong> O servidor que elabora as especificações técnicas de uma solução de cibersegurança (ex.: requisitos do RASP, volumetria de logs do SIEM) <strong>não pode</strong> ser o mesmo que avalia as propostas técnicas. Isso exige que os órgãos disponham de equipe técnica qualificada e segregada — realidade ainda distante em muitos municípios.<br><br>
+        <strong>Competitividade:</strong> Princípio central para combater editais direcionados. Especificações técnicas que apontem para um único fabricante (ex.: exigir funcionalidade proprietária exclusiva de determinado vendor de EDR/XDR) violam este princípio, salvo justificativa técnica robusta nos autos.<br><br>
+        <strong>Desenvolvimento nacional sustentável:</strong> Fundamenta a preferência por soluções com <strong>soberania de dados em território nacional</strong>, datacenters no Brasil e conformidade com a LGPD — fator cada vez mais presente em editais de órgãos federais (SERPRO, DATAPREV, Forças Armadas).
+      </div>
+      <div class="comentario jurisprudencia">
+        O TCU tem aplicado o princípio da <strong>competitividade</strong> para anular editais de cibersegurança com especificações direcionadas. No <strong>Acórdão 2.037/2019 – Plenário</strong>, a Corte determinou que a mera alegação de "melhor tecnologia" não justifica restrição à competição — é necessário demonstrar objetivamente que as funcionalidades exigidas são essenciais à necessidade do órgão e que não há equivalentes no mercado. Para fornecedores, este precedente é arma fundamental em impugnações contra editais que favorecem fabricantes específicos.
+      </div>
+    </div>
+
+    <!-- DEFINIÇÕES -->
+    <div class="capitulo-lei" id="cap-ii">
+      <h4>Capítulo II</h4>
+      <h5>Das Definições</h5>
+    </div>
+
+    <!-- ART 6 -->
+    <div class="artigo-bloco" id="art6">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 6º</span>
+      </div>
+      <div class="artigo-texto">
+        Para os fins desta Lei, consideram-se:
+        <span class="inciso"><span class="inciso-num">I —</span> <strong>administração pública:</strong> administração direta e indireta da União, dos Estados, do Distrito Federal e dos Municípios, inclusive as entidades com personalidade jurídica de direito privado sob controle do poder público e as fundações por ele instituídas ou mantidas;</span>
+        <span class="inciso"><span class="inciso-num">XIII —</span> <strong>bens e serviços comuns:</strong> aqueles cujos padrões de desempenho e qualidade podem ser objetivamente definidos pelo edital, por meio de especificações usuais de mercado;</span>
+        <span class="inciso"><span class="inciso-num">XIV —</span> <strong>bens e serviços especiais:</strong> aqueles que, por sua alta heterogeneidade ou complexidade, não podem ser descritos na forma do inciso XIII do caput deste artigo, exigida justificativa prévia do contratante;</span>
+        <span class="inciso"><span class="inciso-num">XXIII —</span> <strong>termo de referência:</strong> documento necessário para a contratação de bens e serviços, que deve conter os parâmetros e elementos descritivos;</span>
+        <span class="inciso"><span class="inciso-num">XLI —</span> <strong>pregão:</strong> modalidade de licitação obrigatória para aquisição de bens e serviços comuns;</span>
+        <span class="inciso"><span class="inciso-num">XLII —</span> <strong>diálogo competitivo:</strong> modalidade de licitação para contratação de obras, serviços e compras em que a Administração Pública realiza diálogos com licitantes previamente selecionados;</span>
+        <span class="paragrafo" style="font-style: normal; color: var(--text-secondary); font-size: 0.9em; margin-top: 16px;">[Nota: O art. 6º contém 60 incisos. Apresentamos os mais relevantes para a prática licitatória. Consulte o texto integral no Portal da Legislação.]</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> A distinção entre <strong>bens/serviços comuns</strong> (inciso XIII) e <strong>especiais</strong> (inciso XIV) é a decisão mais impactante na estratégia licitatória de cibersegurança, pois determina a <strong>modalidade obrigatória</strong>:<br><br>
+        <strong>Classificação como COMUM (→ Pregão):</strong> licenças de antivírus/antimalware, firewalls de mercado (NGFW), certificados digitais SSL/TLS, tokens criptográficos, soluções de backup padronizadas, licenças SaaS com especificações de catálogo (ex.: Office 365 E5 Security, Google Workspace), assinaturas de bases de vulnerabilidades (CVE feeds), soluções MAD/RASP quando o mercado oferece múltiplos fornecedores com funcionalidades equiparáveis.<br><br>
+        <strong>Classificação como ESPECIAL (→ Concorrência):</strong> implantação de SOC/CSIRT sob medida, projetos de PDSI (Plano Diretor de Segurança da Informação), soluções de Cyber Threat Intelligence com fontes exclusivas e integrações customizadas, pentest de aplicações críticas com metodologia específica (OWASP, PTES), projetos de adequação LGPD com auditoria de processos, soluções ZTNA/SASE com arquitetura personalizada para o órgão.<br><br>
+        A classificação deve ser fundamentada no ETP. Quando o fornecedor entende que a classificação está equivocada, pode apresentar <strong>pedido de esclarecimento</strong> ou <strong>impugnação</strong> antes da sessão pública.
+      </div>
+      <div class="comentario atencao">
+        <strong>Armadilha frequente em editais de cibersegurança:</strong> Órgãos que classificam soluções complexas como "comuns" apenas para utilizar o pregão (mais célere) podem estar incorrendo em vício material. Por outro lado, classificar como "especial" sem justificativa robusta para evitar o pregão também é irregular. O TCU analisa a <strong>substância</strong> do objeto, não a mera classificação formal feita pelo órgão. Se o Quadro de Aderência / Ficha Técnica demonstrar que múltiplos fabricantes atendem aos requisitos, a tendência é que o TCU considere o objeto como "comum" — independentemente da classificação do edital.
+      </div>
+    </div>
+
+    <!-- AGENTES PÚBLICOS -->
+    <div class="capitulo-lei">
+      <h4>Capítulo III</h4>
+      <h5>Dos Agentes Públicos</h5>
+    </div>
+
+    <!-- ART 7 -->
+    <div class="artigo-bloco" id="art7">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 7º</span>
+      </div>
+      <div class="artigo-texto">
+        Caberá à autoridade máxima do órgão ou entidade, ou a quem as normas de organização administrativa indicarem, promover gestão por competências e designar agentes públicos para o desempenho das funções essenciais à execução desta Lei que preencham os seguintes requisitos:
+        <span class="inciso"><span class="inciso-num">I —</span> sejam, preferencialmente, servidor efetivo ou empregado público dos quadros permanentes da Administração Pública;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> tenham atribuições relacionadas a licitações e contratos ou possuam formação compatível ou qualificação atestada por certificação profissional emitida por escola de governo;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> não sejam cônjuge ou companheiro de licitantes ou contratados habituais da Administração nem tenham com eles vínculo de parentesco, colateral ou por afinidade, até o terceiro grau.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> A exigência de <strong>gestão por competências</strong> é especialmente crítica em contratações de cibersegurança: agentes de contratação sem formação técnica em TI/segurança frequentemente cometem erros na análise de propostas técnicas — confundem RASP com WAF, não distinguem EDR de antivírus, ou aceitam atestados de capacidade técnica incompatíveis com o objeto.<br><br>
+        O <strong>inciso II</strong> exige qualificação atestada, o que abre espaço para que órgãos designem profissionais com certificações relevantes (CISSP, CISM, CompTIA Security+, ISO 27001 Lead Auditor) para atuar como equipe de apoio técnico nas licitações de cibersegurança. Para o fornecedor, isso representa maior qualidade na análise — mas também maior rigor técnico na avaliação das propostas e documentos de habilitação.<br><br>
+        O <strong>inciso III</strong> veda o parentesco com contratados habituais. No nicho de cibersegurança pública, onde o número de players é relativamente reduzido, esse impedimento deve ser observado com especial atenção, inclusive quanto a sócios e representantes comerciais das empresas licitantes.
+      </div>
+    </div>
+
+    <!-- ART 8 -->
+    <div class="artigo-bloco" id="art8">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 8º</span>
+      </div>
+      <div class="artigo-texto">
+        A licitação será conduzida por agente de contratação, pessoa designada pela autoridade competente, entre servidores efetivos ou empregados públicos dos quadros permanentes da Administração Pública, para tomar decisões, acompanhar o trâmite da licitação, dar impulso ao procedimento licitatório e executar quaisquer outras atividades necessárias ao bom andamento do certame até a homologação.
+        <span class="paragrafo"><span class="paragrafo-num">§ 1º</span> O agente de contratação será auxiliado por equipe de apoio e responderá individualmente pelos atos que praticar, salvo quando induzido a erro pela atuação da equipe.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 2º</span> Em licitação que envolva bens ou serviços especiais, o agente de contratação poderá ser substituído por comissão de contratação formada por, no mínimo, 3 (três) membros.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 3º</span> As regras relativas à atuação do agente de contratação e da equipe de apoio, ao funcionamento da comissão de contratação e à atuação de fiscais e gestores de contratos de que trata esta Lei serão estabelecidas em regulamento.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> A responsabilidade <strong>individual</strong> do agente (§ 1º) é mudança significativa. Na prática de cibersegurança, quando o Pregoeiro aceita uma proposta técnica inadequada (ex.: solução que não atende ao requisito de RASP em tempo de execução, ou SIEM sem capacidade comprovada de EPS), a responsabilidade recai sobre ele — salvo se a equipe técnica de apoio induziu o erro em seu parecer.<br><br>
+        O <strong>§ 2º</strong> é estratégico: para licitações de bens/serviços <strong>especiais</strong> de cibersegurança (SOC customizado, PDSI, projetos de adequação LGPD), o agente pode ser substituído por <strong>comissão de contratação</strong> com mínimo de 3 membros. Essa comissão deve incluir, idealmente, profissionais com conhecimento técnico em segurança da informação, sob pena de comprometer a qualidade da análise. Para o fornecedor, a composição da comissão é informação relevante — comissões com perfil exclusivamente jurídico/administrativo tendem a cometer mais equívocos na avaliação técnica.
+      </div>
+      <div class="comentario atencao">
+        <strong>Ponto tático para o fornecedor:</strong> Se a análise técnica realizada pelo Pregoeiro ou comissão contiver erros manifestos (confusão entre tecnologias, desconhecimento de padrões de mercado), o recurso administrativo deve apontar especificamente o <strong>equívoco técnico</strong> e invocar o § 1º para demonstrar que a equipe de apoio falhou — isso fortalece a argumentação e pode levar à revisão da decisão ou à designação de nova equipe para reanálise.
+      </div>
+    </div>
+
+    <!-- ART 9 -->
+    <div class="artigo-bloco" id="art9">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 9º</span>
+      </div>
+      <div class="artigo-texto">
+        É vedado ao agente público designado para atuar na área de licitações e contratos, ressalvados os casos previstos em lei:
+        <span class="inciso"><span class="inciso-num">I —</span> admitir, prever, incluir ou tolerar, nos atos de convocação, cláusulas ou condições que comprometam, restrinjam ou frustrem o seu caráter competitivo, inclusive nos casos de sociedades cooperativas, e estabeleçam preferências ou distinções em razão da naturalidade, da sede ou do domicílio dos licitantes;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> estabelecer tratamento diferenciado de natureza comercial, legal, trabalhista, previdenciária ou qualquer outra entre empresas brasileiras e estrangeiras;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> opor resistência injustificada ao andamento dos processos e, indevidamente, retardar ou deixar de praticar ato de ofício, ou praticá-lo contra disposição expressa em lei.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Direcionamento de editais:</strong> O <strong>inciso I</strong> é a <strong>base jurídica principal</strong> para impugnar editais de cibersegurança direcionados a fabricantes específicos. Exemplos recorrentes de direcionamento no setor:<br><br>
+        • Exigir funcionalidade proprietária que existe em apenas um produto (ex.: nome comercial de feature exclusiva de determinado vendor de EDR/XDR);<br>
+        • Especificar throughput, latência ou volumetria em padrões que apenas um appliance atende, sem justificativa de necessidade real do órgão;<br>
+        • Exigir certificação ou homologação que somente um fabricante possui no Brasil;<br>
+        • Requerer integração nativa com solução já instalada no órgão, sem considerar integrações via API aberta ou padrões de mercado (STIX/TAXII, Syslog, CEF, REST API);<br>
+        • Solicitar atestado de capacidade técnica com volumetria idêntica à do contrato, eliminando empresas menores que poderiam atender proporcionalmente.<br><br>
+        A <strong>impugnação</strong> deve ser fundamentada no art. 9º, I c/c art. 41, I (vedação à indicação de marca), demonstrando que as especificações restritivas não possuem justificativa técnica nos autos ou que existem soluções equivalentes de outros fabricantes. A estratégia mais eficaz é apresentar um <strong>quadro comparativo</strong> demonstrando que múltiplas soluções atendem à necessidade do órgão.
+      </div>
+      <div class="comentario jurisprudencia">
+        O TCU tem vasta jurisprudência sobre direcionamento em editais de TIC. No <strong>Acórdão 2.471/2008 – Plenário</strong>, a Corte determinou que especificações técnicas devem ser fixadas em termos de <strong>desempenho e funcionalidade</strong>, não de características de produto específico. Mais recentemente, no âmbito de cibersegurança, o TCU tem exigido que órgãos demonstrem nos autos a <strong>pesquisa de mercado</strong> que fundamentou as especificações técnicas, comprovando a existência de ao menos 3 fornecedores capazes de atender aos requisitos.
+      </div>
+    </div>
+
+    <!-- ART 10 -->
+    <div class="artigo-bloco" id="art10">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 10</span>
+      </div>
+      <div class="artigo-texto">
+        Se as autoridades competentes e os servidores públicos que tiverem participado dos procedimentos relacionados às licitações e aos contratos de que trata esta Lei precisarem defender-se nas esferas administrativa, controladora ou judicial em razão de ato praticado com estrita observância de orientação constante em parecer jurídico elaborado na forma do art. 53 desta Lei, a advocacia pública promoverá, a critério do agente público, sua representação judicial ou extrajudicial.
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> Dispositivo que protege o gestor público de boa-fé e combate o <strong>"apagão das canetas"</strong> — paralisia decisória que afeta gravemente as contratações de cibersegurança no setor público. Gestores de TI frequentemente evitam licitar soluções de segurança por receio de responsabilização pessoal diante da complexidade técnica dos objetos (SOC, SIEM, MAD/RASP, CTI).<br><br>
+        Para fornecedores, a existência deste dispositivo é positiva: gestores amparados por parecer jurídico tendem a ser mais proativos na condução de certames complexos. Na elaboração de propostas e na fase de esclarecimentos, o fornecedor pode auxiliar o gestor ao fornecer <strong>informações técnicas claras e objetivas</strong> que facilitem a emissão do parecer jurídico — sempre respeitando os limites éticos e legais da comunicação com o órgão licitante.
+      </div>
+    </div>
+
+    <!-- ART 11 -->
+    <div class="artigo-bloco" id="art11">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 11</span>
+      </div>
+      <div class="artigo-texto">
+        O processo licitatório tem por objetivos:
+        <span class="inciso"><span class="inciso-num">I —</span> assegurar a seleção da proposta apta a gerar o resultado de contratação mais vantajoso para a Administração Pública, inclusive no que se refere ao ciclo de vida do objeto;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> assegurar tratamento isonômico entre os licitantes, bem como a justa competição;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> evitar contratações com sobrepreço ou com preços manifestamente inexequíveis e superfaturamento na execução dos contratos;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> incentivar a inovação e o desenvolvimento nacional sustentável.</span>
+        <span class="paragrafo"><span class="paragrafo-num">Parágrafo único.</span> A alta administração do órgão ou entidade é responsável pela governança das contratações e deve implementar processos e estruturas, inclusive de gestão de riscos e controles internos, para avaliar, direcionar e monitorar os processos licitatórios e os respectivos contratos.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — TCO e Ciclo de Vida:</strong> O <strong>inciso I</strong> é revolucionário para o setor: o conceito de <strong>ciclo de vida</strong> (Total Cost of Ownership — TCO) permite que a avaliação de vantajosidade considere não apenas o preço de aquisição da licença/subscrição, mas todo o ecossistema de custos:<br><br>
+        • <strong>Custos de implantação:</strong> integração com ambiente existente (AD, SIEM, SOAR), configuração de políticas, tuning de regras;<br>
+        • <strong>Custos de operação:</strong> equipe de sustentação, consumo de storage para logs, bandwidth para agentes, treinamento da equipe do órgão;<br>
+        • <strong>Custos de migração:</strong> vendor lock-in, exportação de dados, recertificação de integrações. Uma solução de SIEM com menor preço de licença mas alta dependência de appliance proprietário pode ter TCO muito superior a uma solução open-core com maior flexibilidade;<br>
+        • <strong>Custos de descontinuação:</strong> desmobilização de agentes, revogação de certificados, transferência de bases de conhecimento (playbooks, IOCs, correlações).<br><br>
+        O <strong>Parágrafo único</strong> atribui à alta administração a <strong>governança das contratações</strong>, incluindo gestão de riscos. Para cibersegurança, isso implica que o CISO ou gestor de segurança deve participar ativamente da governança do planejamento de contratações, não ficando restrito ao papel de demandante técnico.
+      </div>
+      <div class="comentario jurisprudencia">
+        O TCU, no <strong>Acórdão 2.569/2018 – Plenário</strong>, determinou que órgãos considerem custos de migração, treinamento e obsolescência ao avaliar propostas de TIC. Aplicado à cibersegurança, isso significa que um pregão que avalie apenas o preço de subscrição anual de um EDR/XDR, sem considerar custos de deployment, integração com SIEM existente e treinamento da equipe de SOC, pode ser questionado por avaliação incompleta da proposta mais vantajosa.
+      </div>
+    </div>
+
+    <!-- PUBLICIDADE -->
+    <div class="capitulo-lei">
+      <h4>Capítulo IV</h4>
+      <h5>Da Publicidade</h5>
+    </div>
+
+    <!-- ART 12 -->
+    <div class="artigo-bloco" id="art12">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 12</span>
+      </div>
+      <div class="artigo-texto">
+        No processo licitatório, observar-se-á o seguinte:
+        <span class="inciso"><span class="inciso-num">I —</span> serão documentados e juntados aos autos do processo de licitação ou contratação direta os atos descritos nesta Lei e, preferencialmente, os demais atos do processo;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> os atos serão preferencialmente digitais, de forma a permitir que sejam produzidos, comunicados, armazenados e validados por meio eletrônico;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> os atos de que trata esta Lei serão divulgados no Portal Nacional de Contratações Públicas (PNCP).</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 1º</span> O plano de contratações anual de que trata o inciso VII do caput deste artigo deverá ser divulgado e mantido à disposição do público em sítio eletrônico oficial.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> O <strong>PNCP</strong> é ferramenta essencial para empresas de cibersegurança que fazem prospecção de oportunidades (business intelligence em licitações). Todos os editais, atas de registro de preço, contratos e aditivos são publicados neste portal, permitindo monitoramento sistemático de oportunidades por segmento (CATSER/CATMAT de TIC).<br><br>
+        A <strong>digitalização</strong> (inciso II) é aliada natural do setor: pregões eletrônicos via ComprasNet 4.0 ou BLL/Licitanet são o padrão, e toda a documentação (proposta comercial, ficha técnica, quadro de aderência, atestados de capacidade técnica, certidões) deve ser enviada em formato digital. Fornecedores devem manter um <strong>repositório digital atualizado</strong> de todos os documentos de habilitação, certificações de fabricante e atestados — a agilidade na resposta a diligências do Pregoeiro pode ser determinante para a adjudicação.
+      </div>
+    </div>
+
+    <!-- ART 13 -->
+    <div class="artigo-bloco" id="art13">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 13</span>
+      </div>
+      <div class="artigo-texto">
+        Os atos praticados no processo licitatório são públicos, ressalvadas as hipóteses de informações cujo sigilo seja imprescindível à segurança da sociedade e do Estado, na forma da lei.
+        <span class="paragrafo"><span class="paragrafo-num">Parágrafo único.</span> A publicidade será diferida:</span>
+        <span class="inciso"><span class="inciso-num">I —</span> quanto ao conteúdo das propostas, até a respectiva abertura;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> quanto ao orçamento da Administração, nos termos do art. 24 desta Lei.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> A ressalva sobre <strong>sigilo imprescindível à segurança do Estado</strong> tem aplicação direta em contratações de cibersegurança de órgãos estratégicos (Forças Armadas, ABIN, GSI/PR, órgãos do SISBIN). Nesses casos, especificações técnicas de soluções de defesa cibernética, topologias de rede, configurações de firewall/IPS e detalhes de infraestrutura podem ser classificados como informação sigilosa, restringindo a publicidade do edital.<br><br>
+        O <strong>orçamento sigiloso</strong> (inciso II, c/c art. 24) é frequentemente adotado em pregões de cibersegurança para evitar que o mercado ajuste preços ao teto orçamentário. Para o fornecedor, isso significa que a pesquisa de preços deve ser baseada em contratos anteriores (via PNCP, Painel de Preços do Governo Federal) e em referências de mercado, e não na expectativa de conhecer o orçamento do órgão.
+      </div>
+    </div>
+
+    <!-- ART 14 -->
+    <div class="artigo-bloco" id="art14">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 14</span>
+      </div>
+      <div class="artigo-texto">
+        A divulgação no PNCP é condição indispensável para a eficácia dos atos ali referidos e, quando exigida, deverá ocorrer previamente.
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> A publicação no PNCP como <strong>condição de eficácia</strong> é ferramenta de controle poderosa para o fornecedor. Se um órgão adjudicou um contrato de cibersegurança sem publicação tempestiva no PNCP, o ato pode ser declarado <strong>ineficaz</strong>. Fornecedores preteridos devem monitorar sistematicamente as publicações no PNCP e no ComprasNet — a ausência de publicação de ata de registro de preço, contrato ou aditivo pode fundamentar <strong>representação ao TCU/TCE</strong> ou <strong>ação judicial</strong>. Ferramentas de alerta automatizado (API do PNCP, plataformas como Licitar Digital, Portal de Compras) são investimento estratégico para equipes de B2G em cibersegurança.
+      </div>
+    </div>
+
+    <!-- ==================== TÍTULO II ==================== -->
+    <div class="titulo-lei" id="titulo-ii">
+      <h2>Título II</h2>
+      <h3>Das Licitações</h3>
+    </div>
+
+    <div class="capitulo-lei">
+      <h4>Capítulo I</h4>
+      <h5>Do Processo Licitatório — Fase Preparatória</h5>
+    </div>
+
+    <!-- ART 18 -->
+    <div class="artigo-bloco" id="art18">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 18</span>
+      </div>
+      <div class="artigo-texto">
+        A fase preparatória do processo licitatório é caracterizada pelo planejamento e deve compatibilizar-se com o plano de contratações anual de que trata o inciso VII do caput do art. 12 desta Lei, sempre que elaborado, e com as leis orçamentárias, bem como abordar todas as considerações técnicas, mercadológicas e de gestão que podem interferir na contratação, compreendidos:
+        <span class="inciso"><span class="inciso-num">I —</span> a descrição da necessidade da contratação fundamentada em estudo técnico preliminar que caracterize o interesse público envolvido;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> a definição do objeto para atendimento da necessidade;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> a definição das condições de execução e pagamento, das garantias exigidas e ofertadas e das condições de recebimento;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> o orçamento estimado, com as devidas justificativas;</span>
+        <span class="inciso"><span class="inciso-num">V —</span> a elaboração do edital de licitação;</span>
+        <span class="inciso"><span class="inciso-num">VI —</span> a elaboração de minuta de contrato, quando necessária;</span>
+        <span class="inciso"><span class="inciso-num">VII —</span> o regime de fornecimento de bens, de prestação de serviços ou de execução de obras e serviços de engenharia;</span>
+        <span class="inciso"><span class="inciso-num">VIII —</span> a modalidade de licitação, o critério de julgamento, o modo de disputa e a adequação e eficiência da forma de combinação desses parâmetros;</span>
+        <span class="inciso"><span class="inciso-num">IX —</span> a motivação circunstanciada das condições do edital;</span>
+        <span class="inciso"><span class="inciso-num">X —</span> a análise dos riscos que possam comprometer o sucesso da licitação e a boa execução contratual.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Artefatos de Planejamento:</strong> O art. 18 determina a produção de artefatos que, no contexto de TIC/cibersegurança, se traduzem em:<br><br>
+        <strong>Inciso I — ETP (Estudo Técnico Preliminar):</strong> Deve mapear o cenário atual de segurança do órgão (ativos, vulnerabilidades, maturidade), definir a necessidade (ex.: "o órgão não dispõe de visibilidade sobre ameaças móveis, necessitando de solução MAD/RASP"), analisar soluções de mercado e justificar a escolha da estratégia de contratação (SaaS vs. on-premises, subscrição vs. licença perpétua).<br><br>
+        <strong>Inciso II — Definição do objeto:</strong> Na cibersegurança, exige especificação precisa de funcionalidades (ex.: RASP com proteção em runtime, detecção de code injection, device binding, obfuscação de código), volumetria (número de apps protegidos, EPS para SIEM, endpoints para EDR), SLAs (tempo de resposta a incidentes, disponibilidade) e requisitos não-funcionais (conformidade LGPD, soberania de dados, suporte em português).<br><br>
+        <strong>Inciso X — Análise de riscos:</strong> Deve abordar: (i) <strong>risco de vendor lock-in</strong> — dependência de fabricante proprietário; (ii) <strong>risco de obsolescência</strong> — tecnologia com roadmap incerto; (iii) <strong>risco de indisponibilidade</strong> — impacto de downtime da solução em órgão crítico; (iv) <strong>risco de não-conformidade</strong> — LGPD, normas GSI/PR, Marco Civil; (v) <strong>risco de mercado</strong> — número insuficiente de fornecedores, cartelização.
+      </div>
+      <div class="comentario referencia">
+        <strong>Referência cruzada — Artefatos obrigatórios para TIC:</strong><br>
+        • <strong>IN SGD/ME nº 94/2022</strong> — Define ETP, TR, Análise de Viabilidade, Plano de Sustentação e Mapa de Riscos como artefatos obrigatórios;<br>
+        • <strong>IN SEGES/ME nº 58/2022</strong> — Regulamenta o ETP no âmbito federal;<br>
+        • <strong>Guia de Contratações de TIC do TCU</strong> — Referência para boas práticas em planejamento;<br>
+        • <strong>NIST Cybersecurity Framework</strong> e <strong>ISO 27001</strong> — Padrões que podem embasar a definição de requisitos técnicos no ETP;<br>
+        • <strong>IN GSI/PR nº 1/2020</strong> — Segurança da informação e comunicações no âmbito federal, impactando requisitos contratuais.
+      </div>
+    </div>
+
+    <!-- MODALIDADES -->
+    <div class="capitulo-lei">
+      <h4>Capítulo II</h4>
+      <h5>Das Modalidades de Licitação</h5>
+    </div>
+
+    <!-- ART 28 -->
+    <div class="artigo-bloco" id="art28">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 28</span>
+      </div>
+      <div class="artigo-texto">
+        São modalidades de licitação:
+        <span class="inciso"><span class="inciso-num">I —</span> pregão;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> concorrência;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> concurso;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> leilão;</span>
+        <span class="inciso"><span class="inciso-num">V —</span> diálogo competitivo.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 1º</span> Além das modalidades referidas no caput deste artigo, a Administração pode servir-se dos procedimentos auxiliares previstos no art. 78 desta Lei.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 2º</span> É vedada a criação de outras modalidades de licitação ou, ainda, a combinação das referidas neste artigo.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Mapa de Modalidades:</strong> A escolha da modalidade determina toda a estratégia de participação. Para o setor de cibersegurança, o mapeamento prático é:<br><br>
+        • <strong>Pregão (eletrônico):</strong> ~85% das contratações de cibersegurança. Licenças SaaS de MAD/RASP, subscrições de EDR/XDR, NGFW, certificados SSL/TLS, licenças de SIEM, antivírus corporativo, WAF, soluções de backup, tokens criptográficos. Critério predominante: menor preço ou maior desconto;<br>
+        • <strong>Concorrência:</strong> Serviços especializados não padronizáveis — implantação de SOC/CSIRT sob medida, projetos de PDSI, auditorias de conformidade complexas, soluções de ZTNA/SASE com arquitetura personalizada. Critério: técnica e preço;<br>
+        • <strong>Diálogo competitivo (art. 32):</strong> Modalidade ainda pouco explorada em cibersegurança, mas com <strong>enorme potencial</strong> para contratações inovadoras onde o órgão não sabe exatamente qual solução precisa (ex.: centro de defesa cibernética greenfield, plataforma nacional de compartilhamento de IOCs). Permite diálogo prévio com o mercado para amadurecer a solução;<br>
+        • <strong>Credenciamento (art. 79):</strong> Procedimento auxiliar que pode ser utilizado para credenciar múltiplos fornecedores de serviços de cibersegurança (ex.: credenciamento de empresas para pentest sob demanda, resposta a incidentes on-call).
+      </div>
+      <div class="comentario atencao">
+        <strong>Vigilância sobre editais desatualizados:</strong> Municípios de pequeno porte ainda publicam editais referenciando "tomada de preços" ou "convite" (modalidades extintas) para contratação de soluções de TI. Esses editais são <strong>nulos de pleno direito</strong> (§ 2º). Fornecedores devem impugnar imediatamente, antes da sessão pública, sob pena de preclusão.
+      </div>
+    </div>
+
+    <!-- ART 29 -->
+    <div class="artigo-bloco" id="art29">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 29</span>
+      </div>
+      <div class="artigo-texto">
+        A concorrência e o pregão seguem o rito procedimental comum a que se refere o art. 17 desta Lei, adotando-se o pregão sempre que o objeto possuir padrões de desempenho e qualidade que possam ser objetivamente definidos pelo edital, por meio de especificações usuais de mercado.
+        <span class="paragrafo"><span class="paragrafo-num">Parágrafo único.</span> O pregão não se aplica às contratações de serviços técnicos especializados de natureza predominantemente intelectual e de obras e serviços de engenharia.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Pregão vs. Concorrência:</strong> A divisão prática no setor:<br><br>
+        <strong>PREGÃO (bens/serviços comuns):</strong> subscrições de plataforma MAD/RASP com requisitos de mercado, licenças de EDR/XDR por endpoint, licenças SIEM por EPS/volume, certificados digitais SSL/TLS (DV, OV, EV, Wildcard), tokens criptográficos, assinaturas de feeds de CTI padronizados, firewalls NGFW por throughput, soluções de email security, DLP de mercado, PAM por cofre/sessão.<br><br>
+        <strong>CONCORRÊNCIA (bens/serviços especiais):</strong> implantação e operação de SOC/CSIRT 24×7 sob medida, projetos de adequação LGPD com auditoria de processos, elaboração de PDSI (Plano Diretor de Segurança da Informação), Red Team/Purple Team com metodologia customizada, arquitetura de ZTNA/SASE integrada ao ambiente do órgão, desenvolvimento de políticas e normas de segurança da informação.<br><br>
+        O <strong>Parágrafo único</strong> exclui do pregão os <strong>serviços técnicos intelectuais</strong> — o que abrange consultorias de segurança, perícias forenses digitais e auditorias de compliance. Para o fornecedor, participar de concorrência exige preparação documental mais robusta: proposta técnica detalhada, equipe qualificada nominada, metodologia descrita, cronograma de execução.
+      </div>
+      <div class="comentario jurisprudencia">
+        O TCU consolidou no <strong>Acórdão 2.471/2008 – Plenário</strong> que soluções de TIC cujas funcionalidades podem ser descritas objetivamente por padrões de mercado são "comuns" e devem ser licitadas por pregão — mesmo que tecnologicamente sofisticadas. Assim, uma solução de RASP com requisitos bem definidos (proteção em runtime, detecção de tampering, device binding) é licitável por pregão, ainda que seja tecnologia avançada. O critério é a <strong>capacidade de especificação objetiva</strong>, não a sofisticação do produto.
+      </div>
+    </div>
+
+    <!-- ART 30 - PREGÃO -->
+    <div class="artigo-bloco" id="art30">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 30</span>
+      </div>
+      <div class="artigo-texto">
+        O concurso observará as regras e condições previstas em edital, que indicará:
+        <span class="inciso"><span class="inciso-num">I —</span> a qualificação exigida dos participantes;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> as diretrizes e formas de apresentação do trabalho;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> as condições de realização e o prêmio ou a remuneração a ser concedida ao vencedor.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> Modalidade de aplicação limitada no setor, mas com uso possível em: seleção de <strong>projetos de arquitetura de segurança</strong> para datacenters governamentais, concursos de <strong>inovação em defesa cibernética</strong> promovidos por órgãos como o Comando de Defesa Cibernética (ComDCiber) ou GSI/PR, e programas de <strong>bug bounty institucional</strong> (embora este último ainda careça de regulamentação específica no ordenamento brasileiro).
+      </div>
+    </div>
+
+    <!-- CONTRATAÇÃO DIRETA -->
+    <div class="capitulo-lei">
+      <h4>Capítulo VIII</h4>
+      <h5>Da Contratação Direta</h5>
+    </div>
+
+    <!-- ART 72 -->
+    <div class="artigo-bloco" id="art72">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 72</span>
+      </div>
+      <div class="artigo-texto">
+        O processo de contratação direta, que compreende os casos de inexigibilidade e de dispensa de licitação, deverá ser instruído com:
+        <span class="inciso"><span class="inciso-num">I —</span> documento de formalização de demanda e, se for o caso, estudo técnico preliminar, análise de riscos, termo de referência, projeto básico ou projeto executivo;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> estimativa de despesa;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> parecer jurídico e pareceres técnicos, se for o caso;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> demonstração da compatibilidade da previsão de recursos orçamentários;</span>
+        <span class="inciso"><span class="inciso-num">V —</span> comprovação de que o contratado preenche os requisitos de habilitação e qualificação mínima necessária;</span>
+        <span class="inciso"><span class="inciso-num">VI —</span> razão de escolha do contratado;</span>
+        <span class="inciso"><span class="inciso-num">VII —</span> justificativa de preço;</span>
+        <span class="inciso"><span class="inciso-num">VIII —</span> autorização da autoridade competente.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Instrução da Contratação Direta:</strong> A contratação direta em cibersegurança é frequente (inexigibilidade por exclusividade de fabricante, dispensa por valor ou emergência), mas <strong>jamais dispensa o processo formal</strong>. Os artefatos obrigatórios no contexto de cibersegurança são:<br><br>
+        <strong>Inciso I — ETP/TR:</strong> Mesmo na contratação direta, o órgão deve produzir ETP descrevendo a necessidade de segurança (ex.: "a infraestrutura do órgão sofreu 3 incidentes de ransomware em 6 meses, demandando solução EDR emergencial") e TR com especificações técnicas;<br><br>
+        <strong>Inciso V — Habilitação:</strong> O contratado direto deve comprovar habilitação (certidões fiscal, trabalhista, falência) e qualificação técnica mínima — incluindo, conforme o edital, atestados de capacidade técnica, certificações do fabricante (Gold Partner, Platinum Partner, Authorized Reseller) e comprovação de equipe técnica;<br><br>
+        <strong>Inciso VI — Razão de escolha:</strong> É o ponto mais sensível. Na inexigibilidade por exclusividade (art. 74, I), a razão de escolha é a própria exclusividade. Na dispensa, deve-se justificar por que aquele fornecedor específico e não outro — o que exige cotação de mercado (mínimo 3 orçamentos, preferencialmente);<br><br>
+        <strong>Inciso VII — Justificativa de preço:</strong> Deve demonstrar compatibilidade com preços praticados no mercado. Ferramentas úteis: Painel de Preços do Governo Federal, contratos anteriores no PNCP, propostas comerciais de fornecedores concorrentes.
+      </div>
+      <div class="comentario atencao">
+        <strong>Risco para o fornecedor:</strong> Fornecer solução via contratação direta sem que o órgão tenha instruído adequadamente o processo é risco real. Se o TCU ou TCE anular a contratação por vício formal, o fornecedor pode ter dificuldade em receber pelos serviços já prestados. Recomenda-se verificar, antes da assinatura, se os artefatos dos incisos I a VIII estão nos autos — é direito do contratado ter acesso ao processo.
+      </div>
+    </div>
+
+    <!-- ART 74 — INEXIGIBILIDADE -->
+    <div class="artigo-bloco" id="art74">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 74</span>
+      </div>
+      <div class="artigo-texto">
+        É inexigível a licitação quando inviável a competição, em especial nos casos de:
+        <span class="inciso"><span class="inciso-num">I —</span> aquisição de materiais, de equipamentos ou de gêneros ou contratação de serviços que só possam ser fornecidos por produtor, empresa ou representante comercial exclusivos;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> contratação de profissional do setor artístico, diretamente ou por meio de empresário exclusivo, desde que consagrado pela crítica especializada ou pela opinião pública;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> contratação dos seguintes serviços técnicos especializados de natureza predominantemente intelectual com profissionais ou empresas de notória especialização, vedada a inexigibilidade para serviços de publicidade e divulgação:</span>
+        <span class="alinea"><span class="alinea-num">a)</span> estudos técnicos, planejamentos, projetos básicos ou projetos executivos;</span>
+        <span class="alinea"><span class="alinea-num">b)</span> pareceres, perícias e avaliações em geral;</span>
+        <span class="alinea"><span class="alinea-num">c)</span> assessorias ou consultorias técnicas e auditorias financeiras ou tributárias;</span>
+        <span class="alinea"><span class="alinea-num">d)</span> fiscalização, supervisão ou gerenciamento de obras ou serviços;</span>
+        <span class="alinea"><span class="alinea-num">e)</span> patrocínio ou defesa de causas judiciais ou administrativas;</span>
+        <span class="alinea"><span class="alinea-num">f)</span> treinamento e aperfeiçoamento de pessoal;</span>
+        <span class="alinea"><span class="alinea-num">g)</span> restauração de obras de arte e de bens de valor histórico;</span>
+        <span class="alinea"><span class="alinea-num">h)</span> controles de qualidade e tecnológicos, análises, testes e ensaios de campo e laboratoriais, instrumentação e monitoramento de parâmetros específicos de obras e do meio ambiente e demais serviços de engenharia;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> objetos que devam ou possam ser contratados por meio de credenciamento;</span>
+        <span class="inciso"><span class="inciso-num">V —</span> aquisição ou locação de imóvel cujas características de instalações e de localização tornem necessária sua escolha.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Inexigibilidade na prática:</strong> O art. 74 é um dos dispositivos mais utilizados (e mais controversos) no setor de cibersegurança. Cenários típicos:<br><br>
+        <strong>Inciso I — Exclusividade de fabricante/distribuidor:</strong> Situação recorrente quando o órgão já opera determinada plataforma e precisa renovar/expandir licenças (ex.: renovação de subscrição de CrowdStrike Falcon, expansão de licenças de CyberArk PAM, aquisição de módulos adicionais de Splunk SIEM já instalado). A exclusividade é comprovada por: (i) declaração do fabricante indicando o distribuidor/revenda exclusivo para aquele órgão/região; (ii) comprovação de que não existe solução equivalente — ou que a migração seria inviável/antieconômica (vendor lock-in justificado);<br><br>
+        <strong>Inciso III — Notória especialização:</strong> Aplicável a serviços como: perícia forense digital por empresa com expertise reconhecida internacionalmente, consultoria de resposta a incidentes por CSIRT de referência (ex.: equipes com certificação FIRST), auditoria de segurança ofensiva (Red Team) por empresa com track record comprovado em testes de intrusão em infraestrutura crítica. A singularidade do serviço deve ser demonstrada — não basta ser "boa", tem que ser <strong>singular</strong>;<br><br>
+        <strong>Inciso IV — Credenciamento:</strong> Possibilidade emergente: credenciar múltiplos fornecedores de cibersegurança para prestação de serviços sob demanda (pentest, resposta a incidentes, análise de malware), distribuindo contratos entre os credenciados conforme critérios objetivos (rodízio, localização geográfica, especialidade).
+      </div>
+      <div class="comentario atencao">
+        <strong>Armadilha da "exclusividade artificial":</strong> Fabricantes e distribuidores às vezes emitem declarações de exclusividade genéricas ou regionais que não resistem a um exame mais aprofundado. O TCU exige que a exclusividade seja <strong>real e verificável</strong>: se existem outros distribuidores autorizados capazes de fornecer o mesmo produto, a inexigibilidade é indevida. O fornecedor que participa de inexigibilidade mal fundamentada pode ser corresponsabilizado. Recomenda-se: (i) verificar se a declaração é específica para o objeto e região; (ii) confirmar se o fabricante não possui outros canais autorizados; (iii) documentar que a solução não possui equivalente funcional no mercado — e manter essa documentação atualizada, pois o cenário de mercado muda rapidamente em cibersegurança.
+      </div>
+      <div class="comentario jurisprudencia">
+        O TCU, no <strong>Acórdão 1.386/2021 – Plenário</strong>, anulou inexigibilidade de TIC por considerar que a exclusividade apresentada era "artificial" — o fabricante possuía outros distribuidores autorizados na mesma região. A Corte determinou que a pesquisa de mercado deve ser <strong>ampla e documentada</strong>, não podendo se limitar a uma declaração unilateral do fabricante/distribuidor. Em cibersegurança, onde novos players e revendas surgem constantemente, a atualização da pesquisa de mercado é especialmente crítica.
+      </div>
+    </div>
+
+    <!-- ART 75 — DISPENSA -->
+    <div class="artigo-bloco" id="art75">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 75</span>
+      </div>
+      <div class="artigo-texto">
+        É dispensável a licitação:
+        <span class="inciso"><span class="inciso-num">I —</span> para contratação que envolva valores inferiores a R$ 100.000,00 (cem mil reais), no caso de obras e serviços de engenharia ou de serviços de manutenção de veículos automotores;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> para contratação que envolva valores inferiores a R$ 50.000,00 (cinquenta mil reais), no caso de outros serviços e compras;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> para contratação que mantenha todas as condições definidas em edital de licitação realizada há menos de 1 (um) ano, quando se verificar que naquela licitação:</span>
+        <span class="alinea"><span class="alinea-num">a)</span> não surgiram licitantes interessados ou não foram apresentadas propostas válidas;</span>
+        <span class="alinea"><span class="alinea-num">b)</span> as propostas apresentadas consignaram preços manifestamente superiores aos praticados no mercado ou incompatíveis com os fixados pelos órgãos oficiais competentes;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> para contratação que tenha por objeto:</span>
+        <span class="alinea"><span class="alinea-num">a)</span> bens, componentes ou peças de origem nacional ou estrangeira necessários à manutenção de equipamentos, durante o período de garantia técnica;</span>
+        <span class="alinea"><span class="alinea-num">b)</span> bens, serviços, alienações ou obras, nos termos de acordo internacional específico aprovado pelo Congresso Nacional;</span>
+        <span class="inciso"><span class="inciso-num">VIII —</span> nos casos de emergência ou de calamidade pública;</span>
+        <span class="paragrafo" style="font-style: normal; color: var(--text-secondary); font-size: 0.9em; margin-top: 16px;">[Nota: O art. 75 contém 16 incisos com diversas hipóteses de dispensa. Apresentamos os mais frequentes na prática. Consulte o texto integral.]</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Hipóteses de dispensa mais frequentes:</strong><br><br>
+        <strong>Inciso II — Dispensa por valor (até R$ 50.000,00):</strong> Utilizado para aquisições pontuais de cibersegurança: licenças individuais de endpoint protection, tokens criptográficos, certificados digitais SSL unitários, renovação de assinatura de ferramenta de scan de vulnerabilidades, contratação pontual de teste de intrusão em aplicação específica. O limite deve ser observado por <strong>família de objetos similares no exercício</strong>, não por contrato isolado;<br><br>
+        <strong>Inciso III — Licitação deserta/fracassada:</strong> Quando um pregão de cibersegurança não atrai licitantes (deserto) ou todas as propostas são inabilitadas/desclassificadas (fracassado), o órgão pode contratar diretamente mantendo as condições do edital. Para o fornecedor que não participou do certame original, isso representa oportunidade — desde que aceite as mesmas condições editalícias;<br><br>
+        <strong>Inciso VIII — Emergência:</strong> Cenário cada vez mais comum em cibersegurança — após um <strong>incidente de segurança</strong> (ransomware, vazamento de dados, ataque DDoS a serviço crítico), o órgão pode contratar emergencialmente solução de resposta a incidentes, contenção, forense digital e remediação. O contrato emergencial tem prazo máximo de <strong>1 ano</strong> e não pode ser prorrogado. A emergência deve ser <strong>real</strong>: o mero vencimento de contrato anterior por falta de planejamento não configura emergência legítima — o TCU classifica como "emergência fabricada" e responsabiliza o gestor.
+      </div>
+      <div class="comentario atencao">
+        <strong>Fracionamento em cibersegurança:</strong> Prática irregular frequente: o órgão contrata EDR de um fornecedor por R$ 48.000, WAF de outro por R$ 49.000, e SIEM de um terceiro por R$ 47.000, todos no mesmo exercício, todos por dispensa de valor. Se os objetos compõem uma <strong>mesma solução de segurança integrada</strong> (ou poderiam ser agrupados em lote único), o TCU pode caracterizar <strong>fracionamento doloso</strong> — infração grave que pode configurar tipo penal (art. 337-E do CP). O fornecedor que participa conscientemente de esquema de fracionamento pode ser corresponsabilizado.
+      </div>
+    </div>
+
+    <!-- ==================== TÍTULO III — CONTRATOS ==================== -->
+    <div class="titulo-lei" id="titulo-iii">
+      <h2>Título III</h2>
+      <h3>Dos Contratos Administrativos</h3>
+    </div>
+
+    <div class="capitulo-lei">
+      <h4>Capítulo I</h4>
+      <h5>Da Formalização dos Contratos</h5>
+    </div>
+
+    <!-- ART 89 -->
+    <div class="artigo-bloco" id="art89">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 89</span>
+      </div>
+      <div class="artigo-texto">
+        Os contratos de que trata esta Lei regular-se-ão pelas suas cláusulas e pelos preceitos de direito público, e a eles serão aplicados, supletivamente, os princípios da teoria geral dos contratos e as disposições de direito privado.
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Cláusulas exorbitantes na prática:</strong> O regime de direito público confere à Administração prerrogativas unilaterais que impactam diretamente o fornecedor de cibersegurança:<br><br>
+        • <strong>Alteração unilateral:</strong> O órgão pode ampliar ou reduzir o escopo do contrato (ex.: aumentar o número de endpoints protegidos pelo EDR, expandir volumetria de logs do SIEM) dentro dos limites legais (25%), sem necessidade de anuência do contratado;<br>
+        • <strong>Rescisão unilateral:</strong> O órgão pode rescindir o contrato unilateralmente por razões de interesse público, mesmo que o fornecedor esteja adimplente — situação que exige indenização dos prejuízos comprovados;<br>
+        • <strong>Fiscalização intensiva:</strong> O órgão pode fiscalizar toda a execução, incluindo acesso a logs de operação do SOC, relatórios de incidentes, dashboards de performance da solução, indicadores de SLA;<br>
+        • <strong>Ocupação provisória:</strong> Em caso de rescisão, o órgão pode ocupar provisoriamente bens e serviços vinculados ao contrato — o que, em cibersegurança, pode incluir acesso temporário a consoles de gerenciamento, credenciais administrativas e bases de conhecimento (playbooks, IOCs).<br><br>
+        O fornecedor deve <strong>antecipar</strong> essas prerrogativas na precificação e no planejamento operacional.
+      </div>
+    </div>
+
+    <!-- ART 92 -->
+    <div class="artigo-bloco" id="art92">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 92</span>
+      </div>
+      <div class="artigo-texto">
+        São necessárias em todo contrato cláusulas que estabeleçam:
+        <span class="inciso"><span class="inciso-num">I —</span> o objeto e seus elementos característicos;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> a vinculação ao edital de licitação e à proposta do licitante vencedor ou ao ato que tiver autorizado a contratação direta e à respectiva proposta;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> a legislação aplicável à execução do contrato e os casos omissos;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> o regime de execução ou a forma de fornecimento;</span>
+        <span class="inciso"><span class="inciso-num">V —</span> o preço e as condições de pagamento, os critérios, a data-base e a periodicidade do reajustamento de preços e os critérios de atualização monetária;</span>
+        <span class="inciso"><span class="inciso-num">VI —</span> os critérios e a periodicidade da medição, quando for o caso, e o prazo para liquidação e para pagamento;</span>
+        <span class="inciso"><span class="inciso-num">VII —</span> os prazos de início das etapas de execução, de conclusão, de entrega, de observação e de recebimento definitivo;</span>
+        <span class="inciso"><span class="inciso-num">VIII —</span> as garantias oferecidas para assegurar a plena execução do objeto contratual;</span>
+        <span class="inciso"><span class="inciso-num">IX —</span> os direitos e as responsabilidades das partes, as penalidades e os valores das multas;</span>
+        <span class="inciso"><span class="inciso-num">X —</span> as condições de importação e a data e a taxa de câmbio para conversão, quando for o caso;</span>
+        <span class="inciso"><span class="inciso-num">XI —</span> a obrigação do contratado de manter, durante toda a execução do contrato, as condições de habilitação e qualificação exigidas na licitação ou na contratação direta;</span>
+        <span class="inciso"><span class="inciso-num">XII —</span> a obrigação de o contratado cumprir as exigências de reserva de cargos previstas em lei e em outras normas específicas para pessoa com deficiência, para reabilitado da Previdência Social e para aprendiz;</span>
+        <span class="inciso"><span class="inciso-num">XIII —</span> a matriz de riscos, quando for o caso.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Cláusulas essenciais em contratos de TIC:</strong><br><br>
+        <strong>Inciso V — Reajuste:</strong> Em contratos de cibersegurança com precificação atrelada ao dólar (licenças de fabricantes internacionais — CrowdStrike, Palo Alto, Fortinet, Check Point), a cláusula de reajuste deve prever: (i) índice aplicável (IPCA, IGPM, ou variação cambial); (ii) data-base; (iii) periodicidade (anual, conforme art. 135). A ausência de cláusula de reajuste em contratos plurianuais prejudica gravemente o fornecedor em cenários de desvalorização cambial;<br><br>
+        <strong>Inciso VIII — Garantias:</strong> Em contratos de cibersegurança de grande vulto (SOC, datacenter security), o órgão pode exigir garantia de até 5% do valor contratual (ou 10% para contratos de maior risco). Modalidades: caução, seguro-garantia ou fiança bancária. O seguro-garantia tem sido o mais utilizado em contratos de TIC de grande porte;<br><br>
+        <strong>Inciso X — Importação/câmbio:</strong> Cláusula crítica quando a solução envolve licenças de software internacional. Deve definir a taxa de câmbio de referência (PTAX, câmbio comercial), a data de conversão e o mecanismo de ajuste — evitando disputas sobre variação cambial entre proposta e pagamento;<br><br>
+        <strong>Inciso XIII — Matriz de riscos:</strong> Em contratos de cibersegurança, deve alocar riscos como: vazamento de dados do órgão durante a prestação do serviço (quem responde pela LGPD?), falha na detecção de ameaça pelo SOC, indisponibilidade da solução SaaS além do SLA, obsolescência tecnológica durante a vigência contratual, aumento imprevisto de volumetria (endpoints, EPS, tráfego).
+      </div>
+      <div class="comentario atencao">
+        <strong>Cláusula de LGPD em contratos de cibersegurança:</strong> Todo contrato que envolva tratamento de dados pessoais (SOC com acesso a logs de usuários, DLP, PAM, email security) deve conter cláusulas específicas de conformidade com a LGPD: definição de papéis (controlador/operador), medidas de segurança exigidas, procedimentos de notificação de incidentes, destino dos dados após término contratual, e previsão de auditoria pelo órgão. A ausência dessas cláusulas pode configurar descumprimento do art. 46 da LGPD.
+      </div>
+    </div>
+
+    <!-- ART 105 — DURAÇÃO -->
+    <div class="artigo-bloco" id="art105">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 105</span>
+      </div>
+      <div class="artigo-texto">
+        A duração dos contratos de que trata esta Lei será a prevista em edital, e deverão ser observadas, no momento da contratação e a cada exercício financeiro, a disponibilidade de créditos orçamentários e a previsão no plano plurianual, quando ultrapassar 1 (um) exercício financeiro.
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Vigência contratual:</strong> A duração contratual em cibersegurança segue padrões específicos do setor:<br><br>
+        • <strong>Subscrições SaaS (MAD/RASP, EDR, SIEM cloud, WAF cloud):</strong> tipicamente 36 meses (3 anos), prorrogáveis até 10 anos (art. 106). O prazo de 36 meses permite alinhamento com ciclos orçamentários e renovação de licenças com renegociação de preços;<br>
+        • <strong>SOC/CSIRT gerenciado:</strong> contratos de 36 a 60 meses são comuns, dado o alto custo de mobilização/desmobilização (contratação de equipe, implantação de ferramentas, baseline do ambiente);<br>
+        • <strong>Certificados digitais SSL/TLS:</strong> contratos de fornecimento contínuo de 12 a 36 meses, com emissões sob demanda durante a vigência;<br>
+        • <strong>Licenças perpétuas + suporte:</strong> a licença é adquirida uma vez, mas o contrato de suporte/manutenção é contínuo e segue as regras de vigência do art. 106;<br>
+        • <strong>Pentest/auditoria:</strong> contratos pontuais (execução única) ou sob demanda com vigência de 12 meses.<br><br>
+        <strong>Atenção ao art. 106, § 2º:</strong> contratos de TIC associados a <strong>investimento não amortizado</strong> ou com <strong>alta razão custo de mobilização/desmobilização</strong> podem ter vigência de até <strong>10 anos sem necessidade de prorrogação</strong> — previsão especialmente útil para contratos de SOC com investimento significativo em implantação.
+      </div>
+    </div>
+
+    <!-- ART 124 — ALTERAÇÃO -->
+    <div class="artigo-bloco" id="art124">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 124</span>
+      </div>
+      <div class="artigo-texto">
+        Os contratos regidos por esta Lei poderão ser alterados, com as devidas justificativas, nos seguintes casos:
+        <span class="inciso"><span class="inciso-num">I —</span> unilateralmente pela Administração:</span>
+        <span class="alinea"><span class="alinea-num">a)</span> quando houver modificação do projeto ou das especificações, para melhor adequação técnica a seus objetivos;</span>
+        <span class="alinea"><span class="alinea-num">b)</span> quando for necessária a modificação do valor contratual em decorrência de acréscimo ou diminuição quantitativa de seu objeto, nos limites permitidos por esta Lei;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> por acordo entre as partes:</span>
+        <span class="alinea"><span class="alinea-num">a)</span> quando conveniente a substituição da garantia de execução;</span>
+        <span class="alinea"><span class="alinea-num">b)</span> quando necessária a modificação do regime de execução da obra ou do serviço, bem como do modo de fornecimento, em face de verificação técnica da inaplicabilidade dos termos contratuais originários;</span>
+        <span class="alinea"><span class="alinea-num">c)</span> quando necessária a modificação da forma de pagamento por imposição de circunstâncias supervenientes, mantido o valor inicial atualizado e vedada a antecipação do pagamento;</span>
+        <span class="alinea"><span class="alinea-num">d)</span> para restabelecer o equilíbrio econômico-financeiro inicial do contrato em caso de força maior, caso fortuito ou fato do príncipe ou em decorrência de fatos imprevisíveis ou previsíveis de consequências incalculáveis, que inviabilizem a execução do contrato tal como pactuado.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Alterações contratuais na prática:</strong><br><br>
+        <strong>Inciso I, "b" — Acréscimo/supressão de até 25%:</strong> Cenário frequente: o órgão contrata 500 licenças de EDR e, durante a vigência, expande sua infraestrutura para 600 endpoints. O acréscimo de 100 licenças (20%) é permitido unilateralmente, dentro do limite de 25%. Se a necessidade for de 700 endpoints (+40%), será necessário novo certame para a parcela excedente ou justificativa para ultrapassar o limite;<br><br>
+        <strong>Inciso I, "a" — Adequação técnica:</strong> O órgão pode alterar especificações técnicas para adequação ao objeto — ex.: migrar de deployment on-premises para cloud (ou vice-versa) em contrato de SIEM, desde que mantida a essência do objeto. O contratado deve ser notificado e tem direito a reequilíbrio se a alteração gerar custos adicionais;<br><br>
+        <strong>Inciso II, "d" — Reequilíbrio econômico-financeiro:</strong> Direito constitucional do contratado (art. 37, XXI, CF). Em cibersegurança, os cenários mais comuns que justificam reequilíbrio são: (i) <strong>variação cambial abrupta</strong> — quando licenças são precificadas em USD e o Real sofre desvalorização superior ao índice de reajuste previsto; (ii) <strong>aumento de tributos</strong> sobre software/SaaS (ex.: mudança na incidência de ISS sobre licenciamento); (iii) <strong>fato do príncipe</strong> — nova regulamentação que imponha custos adicionais (ex.: exigência de certificação adicional pelo GSI/PR). O pedido deve ser documentado com planilha demonstrativa do desequilíbrio, comparando custos na data da proposta e custos atuais.
+      </div>
+      <div class="comentario atencao">
+        <strong>Estratégia preventiva — cláusula de câmbio:</strong> Contratos de cibersegurança com componente de software internacional devem incluir cláusula de <strong>variação cambial protegida</strong> na proposta e no contrato. Opções: (i) reajuste atrelado à variação do dólar PTAX; (ii) gatilho de reequilíbrio quando a variação ultrapassar percentual definido (ex.: ±10%); (iii) precificação em Real com revisão trimestral. A ausência de previsão contratual dificulta enormemente o pedido de reequilíbrio — o órgão pode alegar que o risco cambial foi assumido pelo contratado.
+      </div>
+    </div>
+
+    <!-- ==================== TÍTULO IV — SANÇÕES ==================== -->
+    <div class="titulo-lei" id="titulo-iv">
+      <h2>Título IV</h2>
+      <h3>Das Irregularidades — Sanções Administrativas</h3>
+    </div>
+
+    <!-- ART 155 -->
+    <div class="artigo-bloco" id="art155">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 155</span>
+      </div>
+      <div class="artigo-texto">
+        O licitante ou o contratado será responsabilizado administrativamente pelas seguintes infrações:
+        <span class="inciso"><span class="inciso-num">I —</span> dar causa à inexecução parcial do contrato;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> dar causa à inexecução parcial do contrato que cause grave dano à Administração, ao funcionamento dos serviços públicos ou ao interesse coletivo;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> dar causa à inexecução total do contrato;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> deixar de entregar a documentação exigida para o certame;</span>
+        <span class="inciso"><span class="inciso-num">V —</span> não manter a proposta, salvo em decorrência de fato superveniente devidamente justificado;</span>
+        <span class="inciso"><span class="inciso-num">VI —</span> não celebrar o contrato ou não entregar a documentação exigida para a contratação, quando convocado dentro do prazo de validade de sua proposta;</span>
+        <span class="inciso"><span class="inciso-num">VII —</span> ensejar o retardamento da execução ou da entrega do objeto da licitação sem motivo justificado;</span>
+        <span class="inciso"><span class="inciso-num">VIII —</span> apresentar declaração ou documentação falsa exigida para o certame ou prestar declaração falsa durante a licitação ou a execução do contrato;</span>
+        <span class="inciso"><span class="inciso-num">IX —</span> fraudar a licitação ou praticar ato fraudulento na execução do contrato;</span>
+        <span class="inciso"><span class="inciso-num">X —</span> comportar-se de modo inidôneo ou cometer fraude de qualquer natureza;</span>
+        <span class="inciso"><span class="inciso-num">XI —</span> praticar atos ilícitos com vistas a frustrar os objetivos da licitação;</span>
+        <span class="inciso"><span class="inciso-num">XII —</span> praticar ato lesivo previsto no art. 5º da Lei nº 12.846, de 1º de agosto de 2013.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Infrações mais frequentes no setor:</strong><br><br>
+        <strong>Inciso I — Inexecução parcial:</strong> SOC que não cumpre SLA de tempo de resposta a incidentes (ex.: SLA de 15 minutos para P1, mas resposta em 2 horas), solução MAD/RASP que não protege todos os apps previstos no escopo, SIEM com ingestão de logs abaixo da volumetria contratada;<br><br>
+        <strong>Inciso II — Inexecução parcial com grave dano:</strong> Solução de EDR que falha em detectar ransomware ativo, resultando em comprometimento de dados do órgão; SOC que não notifica incidente P1 dentro do prazo, permitindo propagação lateral do ataque; falha em backup que impede recuperação de dados após incidente;<br><br>
+        <strong>Inciso III — Inexecução total:</strong> Fornecedor que não implanta a solução contratada no prazo, que abandona a operação do SOC, ou que deixa de renovar licenças críticas gerando indisponibilidade total;<br><br>
+        <strong>Inciso V — Não manter proposta:</strong> Licitante que vence pregão de cibersegurança com preço inexequível e depois recusa assinar o contrato — prática predatória que prejudica o órgão e os demais licitantes;<br><br>
+        <strong>Inciso VIII — Documentação falsa:</strong> Apresentação de atestado de capacidade técnica falsificado, declaração falsa de parceria com fabricante (ex.: alegar ser Gold Partner sem sê-lo), ou ficha técnica com funcionalidades inexistentes no produto ofertado.
+      </div>
+    </div>
+
+    <!-- ART 156 -->
+    <div class="artigo-bloco" id="art156">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 156</span>
+      </div>
+      <div class="artigo-texto">
+        Serão aplicadas ao responsável pelas infrações administrativas previstas nesta Lei as seguintes sanções:
+        <span class="inciso"><span class="inciso-num">I —</span> advertência;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> multa;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> impedimento de licitar e contratar;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> declaração de inidoneidade para licitar ou contratar.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 1º</span> Na aplicação das sanções serão considerados:</span>
+        <span class="inciso"><span class="inciso-num">I —</span> a natureza e a gravidade da infração cometida;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> as peculiaridades do caso concreto;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> as circunstâncias agravantes ou atenuantes;</span>
+        <span class="inciso"><span class="inciso-num">IV —</span> os danos que dela provierem para a Administração Pública;</span>
+        <span class="inciso"><span class="inciso-num">V —</span> a implantação ou o aperfeiçoamento de programa de integridade, conforme normas e orientações dos órgãos de controle.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 3º</span> O impedimento de licitar e contratar será aplicado ao responsável pelas infrações administrativas previstas nos incisos II, III, IV, V, VI e VII do caput do art. 155 desta Lei, quando não se justificar a imposição de penalidade mais grave, e impedirá o responsável de licitar ou contratar no âmbito da Administração Pública direta e indireta do ente federativo que tiver aplicado a sanção, pelo prazo máximo de 3 (três) anos.</span>
+        <span class="paragrafo"><span class="paragrafo-num">§ 4º</span> A declaração de inidoneidade será aplicada ao responsável pelas infrações administrativas previstas nos incisos VIII, IX, X, XI e XII do caput do art. 155 desta Lei, bem como pelas infrações previstas nos incisos II, III, IV, V, VI e VII do caput do referido artigo que justifiquem a imposição de penalidade mais grave, e impedirá o responsável de licitar ou contratar no âmbito da Administração Pública direta e indireta de todos os entes federativos, pelo prazo mínimo de 3 (três) anos e máximo de 6 (seis) anos.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança — Compliance como atenuante:</strong><br><br>
+        O <strong>§ 1º, inciso V</strong> é dispositivo transformador para o setor: a existência de <strong>programa de integridade (compliance)</strong> é atenuante expressa. Para empresas de cibersegurança, isso implica investir em:<br><br>
+        • <strong>Código de ética e conduta</strong> específico para atuação em licitações públicas;<br>
+        • <strong>Canal de denúncias</strong> independente;<br>
+        • <strong>Treinamento anticorrupção</strong> para equipes comerciais e de pré-vendas que atuam em B2G;<br>
+        • <strong>Due diligence de parceiros</strong> — verificação de idoneidade de subcontratados, distribuidores e fabricantes;<br>
+        • <strong>Programa de conformidade LGPD</strong> — essencial para empresas que tratam dados do setor público;<br>
+        • <strong>Certificação ISO 37001</strong> (antissuborno) ou equivalente — embora não obrigatória, fortalece a demonstração de integridade.<br><br>
+        O <strong>art. 25, § 4º</strong> complementa: em contratações de <strong>grande vulto</strong> (acima de R$ 200 milhões), o programa de integridade é <strong>obrigatório</strong> — o que pode alcançar contratos de cibersegurança em grandes estatais e órgãos federais.<br><br>
+        A <strong>declaração de inidoneidade</strong> (§ 4º, prazo de 3 a 6 anos, efeito nacional) é a "morte civil" da empresa no mercado B2G. Para empresas de cibersegurança que dependem significativamente de receita governamental, uma declaração de inidoneidade pode ser terminal. A prevenção — via compliance robusto, documentação impecável e execução contratual diligente — é investimento existencial.
+      </div>
+      <div class="comentario atencao">
+        <strong>Defesa administrativa em cibersegurança:</strong> O prazo de <strong>15 dias úteis</strong> para defesa prévia (art. 157) é curto para montar defesa técnica robusta. O fornecedor notificado de processo sancionatório deve imediatamente: (i) reunir toda a documentação contratual (relatórios de SLA, tickets de incidente, atas de reunião, e-mails de comunicação); (ii) produzir parecer técnico demonstrando que a inexecução alegada não procede ou decorreu de fato alheio à sua responsabilidade (ex.: mudança de escopo pelo órgão, indisponibilidade de infraestrutura do contratante, force majeure); (iii) invocar o programa de integridade como atenuante. A defesa deve ser <strong>técnica e jurídica simultaneamente</strong> — equipes de cibersegurança devem trabalhar em coordenação com o jurídico.
+      </div>
+    </div>
+
+    <!-- ==================== TÍTULO V — DISPOSIÇÕES FINAIS ==================== -->
+    <div class="titulo-lei" id="titulo-v">
+      <h2>Título V</h2>
+      <h3>Disposições Gerais e Finais</h3>
+    </div>
+
+    <!-- ART 190 -->
+    <div class="artigo-bloco" id="art190">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 190</span>
+      </div>
+      <div class="artigo-texto">
+        O contrato cujo instrumento tenha sido assinado antes da entrada em vigor desta Lei continuará a ser regido de acordo com as regras previstas na legislação revogada.
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> Regra de <strong>direito intertemporal</strong> relevante: contratos de cibersegurança firmados sob a Lei 8.666/1993 antes de 30/12/2023 continuam regidos por ela até sua conclusão, incluindo aditivos e prorrogações. Na prática, é possível que um órgão mantenha simultaneamente: (i) contrato de SOC firmado em 2022 sob a Lei 8.666, em execução até 2027; e (ii) novo pregão de EDR licitado em 2024 sob a Lei 14.133. O fornecedor que atende ao mesmo órgão em ambas as frentes deve dominar os dois regimes — especialmente quanto a limites de aditivo (25% em ambas as leis) e regras de rescisão, que diferem significativamente.
+      </div>
+    </div>
+
+    <!-- ART 193 -->
+    <div class="artigo-bloco" id="art193">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 193</span>
+      </div>
+      <div class="artigo-texto">
+        Revogam-se:
+        <span class="inciso"><span class="inciso-num">I —</span> a Lei nº 8.666, de 21 de junho de 1993;</span>
+        <span class="inciso"><span class="inciso-num">II —</span> a Lei nº 10.520, de 17 de julho de 2002;</span>
+        <span class="inciso"><span class="inciso-num">III —</span> os arts. 1º a 47-A da Lei nº 12.462, de 4 de agosto de 2011.</span>
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> Desde <strong>30 de dezembro de 2023</strong>, todas as novas licitações de cibersegurança devem seguir exclusivamente a Lei 14.133/2021. A Lei 8.666/1993 e a Lei do Pregão (10.520/2002) foram definitivamente revogadas. Para o fornecedor B2G de cibersegurança, isso significa: (i) toda a documentação-padrão (modelos de proposta, fichas técnicas, quadros de aderência) deve estar atualizada para o rito da Lei 14.133; (ii) prazos recursais e procedimentais mudaram — recurso único (art. 165), com possibilidade de intenção de recurso em sessão; (iii) critérios de habilitação foram redesenhados (arts. 62-70); (iv) o sistema de registro de preços foi reformulado (arts. 82-86). Empresas que ainda operam com templates e procedimentos da Lei 8.666 estão em <strong>desvantagem competitiva</strong>.
+      </div>
+    </div>
+
+    <!-- ART 194 -->
+    <div class="artigo-bloco" id="art194">
+      <div class="artigo-header">
+        <span class="artigo-num">Art. 194</span>
+      </div>
+      <div class="artigo-texto">
+        Esta Lei entra em vigor na data de sua publicação.
+      </div>
+      <div class="comentario">
+        <strong>🔒 Contexto Cibersegurança:</strong> A Lei 14.133/2021 é o <strong>único regime vigente</strong> para novas licitações desde 30/12/2023. O período de transição se encerrou. Para empresas de cibersegurança atuantes no mercado B2G, o domínio integral desta Lei — especialmente dos dispositivos sobre planejamento (art. 18), modalidades (arts. 28-32), contratação direta (arts. 72-75), contratos (arts. 89-154) e sanções (arts. 155-163) — é <strong>requisito básico de competitividade</strong>, e não mais diferencial.
+      </div>
+      <div class="comentario referencia">
+        <strong>Ecossistema normativo de Cibersegurança em Licitações Públicas:</strong><br>
+        • <strong>Lei nº 14.133/2021</strong> — Nova Lei de Licitações (este documento);<br>
+        • <strong>Lei nº 13.303/2016</strong> — Lei das Estatais (CAIXA, BRB Card, BB, Petrobras, ELETROBRAS);<br>
+        • <strong>IN SGD/ME nº 94/2022</strong> — Contratações de TIC no âmbito federal;<br>
+        • <strong>IN SEGES/ME nº 58/2022</strong> — Planejamento de contratações;<br>
+        • <strong>IN GSI/PR nº 1/2020</strong> — Segurança da informação e comunicações;<br>
+        • <strong>IN GSI/PR nº 3/2021</strong> — Requisitos mínimos de segurança cibernética em redes do governo;<br>
+        • <strong>Decreto nº 10.222/2020</strong> — Estratégia Nacional de Segurança Cibernética (E-Ciber);<br>
+        • <strong>Decreto nº 11.856/2023</strong> — Política Nacional de Cibersegurança (PNCiber);<br>
+        • <strong>Lei nº 13.709/2018 (LGPD)</strong> — Proteção de dados pessoais;<br>
+        • <strong>Lei nº 12.527/2011 (LAI)</strong> — Acesso à informação (impacta classificação de sigilo em editais);<br>
+        • <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong> — Princípios de uso da internet e guarda de registros;<br>
+        • <strong>LC nº 123/2006</strong> — Tratamento diferenciado ME/EPP;<br>
+        • <strong>Decreto nº 11.317/2022</strong> — Atualização de valores de dispensa;<br>
+        • <strong>Guia de Contratações de TIC do TCU</strong> — Boas práticas e jurisprudência;<br>
+        • <strong>NIST CSF / ISO 27001 / CIS Controls</strong> — Frameworks de referência para especificação técnica em editais.
+      </div>
+    </div>
+
+  </div><!-- /content-wrapper -->
+</main>
+
+<script>
+// THEME TOGGLE
+function toggleTheme() {
+  const body = document.body;
+  const btn = document.getElementById('themeBtn');
+  if (body.getAttribute('data-theme') === 'dark') {
+    body.removeAttribute('data-theme');
+    btn.textContent = '🌙 Escuro';
+  } else {
+    body.setAttribute('data-theme', 'dark');
+    btn.textContent = '☀ Claro';
+  }
+}
+
+// COMMENT TOGGLE
+let commentsVisible = true;
+function toggleComments() {
+  commentsVisible = !commentsVisible;
+  const btn = document.getElementById('commentBtn');
+  document.querySelectorAll('.comentario').forEach(c => {
+    c.style.display = commentsVisible ? 'block' : 'none';
+  });
+  btn.textContent = commentsVisible ? '💬 Ocultar' : '💬 Mostrar';
+}
+
+// FONT SIZE
+let currentFontSize = 17;
+function changeFontSize(delta) {
+  currentFontSize = Math.max(13, Math.min(24, currentFontSize + delta));
+  document.getElementById('contentWrapper').style.fontSize = currentFontSize + 'px';
+}
+
+// SIDEBAR TOGGLE (MOBILE)
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// CLOSE SIDEBAR ON NAV CLICK (MOBILE)
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    if (window.innerWidth <= 900) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  });
+});
+
+// BACK TO TOP
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backToTop');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// READING PROGRESS
+window.addEventListener('scroll', () => {
+  const bar = document.getElementById('readingProgress');
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  bar.style.width = progress + '%';
+});
+
+// ACTIVE NAV ITEM
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const id = entry.target.id;
+      const link = document.querySelector(`.nav-item[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+document.querySelectorAll('.artigo-bloco, .titulo-lei').forEach(el => {
+  if (el.id) observer.observe(el);
+});
+
+// SEARCH
+document.getElementById('searchInput').addEventListener('input', function(e) {
+  const query = e.target.value.toLowerCase().trim();
+  
+  // Remove previous highlights
+  document.querySelectorAll('.search-highlight').forEach(el => {
+    el.outerHTML = el.textContent;
+  });
+  
+  if (!query || query.length < 2) {
+    document.querySelectorAll('.artigo-bloco').forEach(b => b.style.display = '');
+    return;
+  }
+  
+  document.querySelectorAll('.artigo-bloco').forEach(block => {
+    const text = block.textContent.toLowerCase();
+    if (text.includes(query)) {
+      block.style.display = '';
+    } else {
+      block.style.display = 'none';
+    }
+  });
+});
+
+// SMOOTH SCROLL FOR NAV
+document.querySelectorAll('.nav-item[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
